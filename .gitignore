@@ -1,3 +1,8 @@
+# Project data: raw downloads and scratch outputs stay local
+data/raw/
+data/interim/
+*.part
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
