@@ -13,3 +13,10 @@ STATE_FIPS = {
 
 def log(stage, event, **fields):
     print(" ".join([f"stage={stage}", f"event={event}"] + [f"{k}={v}" for k, v in fields.items()]))
+
+
+def write_csv(df, path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    part = path.with_name(path.name + ".part")
+    df.to_csv(part, index=False)
+    part.replace(path)

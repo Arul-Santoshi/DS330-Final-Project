@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from common import STATE_FIPS, log
+from common import STATE_FIPS, log, write_csv
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
@@ -61,13 +61,6 @@ def zone_counties(zones):
         "fips": zones.fips.str.strip().str.zfill(5).replace(CROSSWALK),
     })
     return table.dropna().drop_duplicates()
-
-
-def write_csv(df, path):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    part = path.with_name(path.name + ".part")
-    df.to_csv(part, index=False)
-    part.replace(path)
 
 
 def main():
