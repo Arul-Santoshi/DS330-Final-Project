@@ -15,6 +15,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from common import STATE_FIPS, log
+
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 
@@ -34,10 +36,6 @@ HAZARD_TYPES = {
     "heat": ["Heat", "Excessive Heat", "Drought"],
     "wildfire": ["Wildfire"],
 }
-
-
-def log(stage, event, **fields):
-    print(" ".join([f"stage={stage}", f"event={event}"] + [f"{k}={v}" for k, v in fields.items()]))
 
 
 def codes(values):
@@ -161,7 +159,7 @@ def load_zone_files():
     zone_files = {}
     for path in sorted((RAW / "nws").glob("bp*.dbx"), key=lambda p: effective_date(p.name)):
         zones, bad_lines = read_dbx(path)
-        keys = set(zones.fips.str[:2] + zones.zone.str.strip().str.zfill(3))
+        keys = set((zones.state.map(STATE_FIPS) + zones.zone.str.strip().str.zfill(3)).dropna())
         zone_files[path.name] = (effective_date(path.name), keys)
         log("check_raw", "zone_file", file=path.name, effective=effective_date(path.name).date(),
             gzip=path.read_bytes()[:2] == b"\x1f\x8b", rows=len(zones), bad_lines=bad_lines, zones=len(keys))
