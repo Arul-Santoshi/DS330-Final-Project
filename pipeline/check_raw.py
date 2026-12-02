@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from common import STATE_FIPS, log
+from common import HAZARD_TYPES, STATE_FIPS, log, parse_damage
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
@@ -25,17 +25,6 @@ CURRENT_ZONE_FILES = ["bp18mr25.dbx", "bp16ap26.dbx"]
 DBX_COLUMNS = ["state", "zone", "cwa", "name", "state_zone", "county", "fips", "time_zone", "fe_area", "lat", "lon"]
 NOAA_COLUMNS = ["YEAR", "BEGIN_YEARMONTH", "BEGIN_DAY", "STATE_FIPS", "CZ_TYPE", "CZ_FIPS", "EVENT_TYPE",
                 "DAMAGE_PROPERTY", "DAMAGE_CROPS"]
-DAMAGE_UNITS = {"": 1, "H": 1e2, "K": 1e3, "M": 1e6, "B": 1e9}
-HAZARD_TYPES = {
-    "hurricane": ["Hurricane (Typhoon)", "Hurricane", "Tropical Storm", "Tropical Depression", "Storm Surge/Tide"],
-    "flood": ["Flood", "Flash Flood", "Coastal Flood", "Lakeshore Flood", "Heavy Rain", "Debris Flow", "Seiche"],
-    "severe_storm": ["Thunderstorm Wind", "Hail", "Tornado", "Lightning", "High Wind", "Strong Wind",
-                     "Funnel Cloud", "Dust Storm", "Dust Devil"],
-    "winter": ["Winter Storm", "Winter Weather", "Blizzard", "Heavy Snow", "Ice Storm", "Lake-Effect Snow", "Sleet",
-               "Frost/Freeze", "Cold/Wind Chill", "Extreme Cold/Wind Chill", "Freezing Fog", "Avalanche"],
-    "heat": ["Heat", "Excessive Heat", "Drought"],
-    "wildfire": ["Wildfire"],
-}
 
 
 def codes(values):
@@ -164,12 +153,6 @@ def load_zone_files():
         log("check_raw", "zone_file", file=path.name, effective=effective_date(path.name).date(),
             gzip=path.read_bytes()[:2] == b"\x1f\x8b", rows=len(zones), bad_lines=bad_lines, zones=len(keys))
     return zone_files
-
-
-def parse_damage(values):
-    parts = values.str.upper().str.extract(r"^\s*(\d*\.?\d*)\s*([HKMB]?)\s*$")
-    number = pd.to_numeric(parts[0].replace({"": "0", ".": "0"}), errors="coerce")
-    return number * parts[1].map(DAMAGE_UNITS)
 
 
 def zone_matches(keys, dates, zone_files):
