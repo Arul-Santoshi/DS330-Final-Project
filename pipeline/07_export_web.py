@@ -80,13 +80,11 @@ def main():
     write_text(matrix.to_json(orient="records"), WEB_DATA / "risk_matrix.json")
 
     damage_third = risk.bivariate_class.str[0]
-    migration_third = risk.bivariate_class.str[2]
     write_json({
         "year_pairs": year_pairs,
         "hazard_groups": list(HAZARD_TYPES) + ["other"],
         "risk_level_upper": risk.groupby("risk_level").damage_change.max().round(2).tolist(),
         "damage_third_upper": risk.groupby(damage_third).damage_change.max().round(2).tolist(),
-        "migration_third_upper": risk.groupby(migration_third).net_rate_per_1k_mean.max().round(4).tolist(),
         "sources": SOURCES,
     }, WEB_DATA / "meta.json")
 

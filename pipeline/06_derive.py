@@ -71,8 +71,8 @@ def main():
     risk["net_rate_per_1k_mean"] = risk.fips.map(migration.groupby("fips").net_rate_per_1k.mean()).round(4)
     both = risk.damage_change.notna() & risk.net_rate_per_1k_mean.notna()
     damage_third = pd.qcut(risk.damage_change[both], 3, labels=["1", "2", "3"]).astype(str)
-    migration_third = pd.qcut(risk.net_rate_per_1k_mean[both], 3, labels=["1", "2", "3"]).astype(str)
-    risk.loc[both, "bivariate_class"] = damage_third + "-" + migration_third
+    migration_side = (risk.net_rate_per_1k_mean[both] > 0).map({False: "1", True: "2"})
+    risk.loc[both, "bivariate_class"] = damage_third + "-" + migration_side
     cutoffs = risk.groupby("risk_level").damage_change.max().round(2)
     log("06_derive", "risk_levels", counties=int(risk.risk_level.notna().sum()),
         upper_cutoffs=",".join(str(c) for c in cutoffs),
