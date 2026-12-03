@@ -36,6 +36,48 @@
         BLS CPI-U via FRED. Links below.
       </p>
     </section>
+
+    <section id="flow-map" class="view">
+      <h2>When people leave a county, do they move where storm damage grew?</h2>
+      <p class="subtitle">
+        The 25 largest county-to-county moves for the county selected on the map above, in one year pair.
+        Line width shows households (tax returns that changed county). Color shows the other county's risk level,
+        from 1 (storm damage per person fell most) to 5 (grew most).
+      </p>
+      <p class="hint">
+        Click a county on the map above or pick a disaster. Click a dot to select that county instead. Esc clears.
+        Scroll to zoom, drag to pan.
+      </p>
+      <div class="controls">
+        <fieldset>
+          <legend>Show</legend>
+          <label><input type="radio" name="direction" value="out"> Moves out</label>
+          <label><input type="radio" name="direction" value="in"> Moves in</label>
+        </fieldset>
+        <label class="year-control">
+          Year pair <input type="range" id="year-slider" min="0" step="1"> <span id="year-label"></span>
+        </label>
+        <div class="examples">
+          Disasters:
+          <button data-fips="48201" data-year="2017-18">Harvey, Harris TX</button>
+          <button data-fips="12005" data-year="2018-19">Michael, Bay FL</button>
+          <button data-fips="06007" data-year="2018-19">Camp Fire, Butte CA</button>
+          <button data-fips="12071" data-year="2022-23">Ian, Lee FL</button>
+        </div>
+      </div>
+      <div class="chart"></div>
+      <p class="note">
+        A year pair compares addresses on returns filed in two calendar years, so 2018-19 covers moves from about
+        spring 2018 to spring 2019. Pandemic filing delays affect 2019-20 and 2020-21, and from 2022-23 on the IRS
+        matches about 5% more returns, so counts jump that year. The IRS does not publish moves under 20
+        households, and Connecticut has no moves from 2021-22 on because the IRS switched it to planning regions.
+        Alaska and Hawaii are drawn as insets, so lines to them end in the lower left.
+      </p>
+      <p class="source">
+        Sources: IRS SOI county-to-county migration; risk levels from NOAA Storm Events, U.S. Census population
+        estimates and BLS CPI-U via FRED. Links below.
+      </p>
+    </section>
   </main>
 
   <footer>

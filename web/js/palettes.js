@@ -8,4 +8,13 @@ export const bivariate_colors = {
   "3-2": "#08519c",
 };
 
+// risk level 1 (damage per person fell most) to 5 (grew most)
+export const risk_colors = {
+  1: "#f768a1",
+  2: "#dd3497",
+  3: "#ae017e",
+  4: "#7a0177",
+  5: "#49006a",
+};
+
 export const no_data_color = "#8c8c8c";

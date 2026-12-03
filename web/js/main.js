@@ -1,4 +1,5 @@
 import { create_bivariate_map } from "./views/bivariate_map.js";
+import { create_flow_map } from "./views/flow_map.js";
 
 const [topology, summary, meta] = await Promise.all([
   d3.json("data/counties-albers-10m.json"),
@@ -6,14 +7,30 @@ const [topology, summary, meta] = await Promise.all([
   d3.json("data/meta.json"),
 ]);
 
-const state = { selected_fips: null };
-const bus = d3.dispatch("select_county");
+const state = { selected_fips: null, year_pair: meta.year_pairs.at(-1), direction: "out" };
+const bus = d3.dispatch("select_county", "set_year_pair", "set_direction");
+const data = { topology, summary, meta };
 
-const map = create_bivariate_map(d3.select("#bivariate-map .chart"), { topology, summary, meta }, bus);
+const views = [
+  create_bivariate_map(d3.select("#bivariate-map .chart"), data, bus),
+  create_flow_map(d3.select("#flow-map"), data, bus),
+];
+
+function update_views() {
+  views.forEach(view => view.update(state));
+}
 
 bus.on("select_county", fips => {
   state.selected_fips = fips;
-  map.update(state);
+  update_views();
+});
+bus.on("set_year_pair", year_pair => {
+  state.year_pair = year_pair;
+  update_views();
+});
+bus.on("set_direction", direction => {
+  state.direction = direction;
+  update_views();
 });
 
 d3.select(window).on("keydown", event => {
@@ -27,3 +44,5 @@ d3.select("#sources")
   .append("a")
   .attr("href", d => d.url)
   .text(d => d.name);
+
+update_views();

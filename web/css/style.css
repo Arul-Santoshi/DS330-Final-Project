@@ -155,6 +155,133 @@ h2 {
   cursor: pointer;
 }
 
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin: 4px 0 12px;
+  font-size: 0.9rem;
+}
+
+.controls fieldset {
+  display: flex;
+  gap: 12px;
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.controls legend {
+  float: left;
+  margin-right: 4px;
+  padding: 0;
+}
+
+.year-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#year-label {
+  min-width: 4.5em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.examples button {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+
+.nation {
+  fill: #f4f4f4;
+}
+
+.light-state-borders {
+  fill: none;
+  stroke: #d0d0d0;
+  stroke-width: 0.75;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.home-outline {
+  fill: none;
+  stroke: #111;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.arcs path {
+  fill: none;
+  stroke-opacity: 0.8;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.arcs path:hover {
+  stroke-opacity: 1;
+}
+
+.arcs path.no-level {
+  stroke-dasharray: 4 3;
+}
+
+.dots circle {
+  stroke: #fff;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+}
+
+.dots .home {
+  fill: #111;
+}
+
+.map-message {
+  text-anchor: middle;
+  font-size: 18px;
+  fill: #555;
+}
+
+.caption {
+  margin-bottom: 14px;
+}
+
+.width-legend text {
+  font-size: 0.8rem;
+}
+
+.width-sample {
+  stroke: #555;
+}
+
+.risk-legend {
+  display: grid;
+  gap: 4px;
+}
+
+.risk-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.risk-swatch {
+  width: 28px;
+  height: 12px;
+}
+
+.risk-swatch.no-level {
+  height: 0;
+  border-top: 3px dashed;
+}
+
 footer {
   border-top: 1px solid #ddd;
   padding-top: 16px;
