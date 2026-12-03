@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Storm damage and migration in U.S. counties</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="vendor/d3.v7.min.js"></script>
+  <script src="vendor/topojson-client.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Storm damage and migration in U.S. counties</h1>
+    <p class="intro">
+      Where has storm damage per person grown since 1996, and are people moving into those counties or away from them?
+    </p>
+  </header>
+
+  <main>
+    <section id="bivariate-map" class="view">
+      <h2>Are people moving toward counties where storm damage grew?</h2>
+      <p class="subtitle">
+        Darker counties saw yearly storm damage per person rise more, or fall less, from 1996-2005 to 2016-2025
+        (thirds of all counties, in 2025 dollars). Blue counties gained people through migration on average
+        from 2011-12 to 2023-24; orange counties lost people.
+      </p>
+      <p class="hint">Hover a county for its values. Click to select it, Esc clears. Scroll to zoom, drag to pan.</p>
+      <div class="chart"></div>
+      <p class="note">
+        Gray means no data: Alaska, because its 1996-1999 population uses older borough boundaries, so it has no
+        damage change; and Kalawao HI, Petroleum MT, King TX and Loving TX, which have no IRS migration totals.
+      </p>
+      <p class="source">
+        Sources: NOAA Storm Events (damage), IRS SOI county-to-county migration, U.S. Census population estimates,
+        BLS CPI-U via FRED. Links below.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <h2>Data sources</h2>
+    <ul id="sources"></ul>
+    <p>DS330 Visual Analytics final project, Penn State, Fall 2026. Arul Santoshi and Mason Spikula.</p>
+  </footer>
+
+  <div id="tooltip" hidden></div>
+</body>
+</html>

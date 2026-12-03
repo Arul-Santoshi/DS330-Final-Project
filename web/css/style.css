@@ -1,0 +1,201 @@
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #222;
+  background: #fff;
+  line-height: 1.4;
+}
+
+header,
+main,
+footer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+h1 {
+  font-size: 1.7rem;
+  margin: 28px 0 6px;
+}
+
+h2 {
+  font-size: 1.3rem;
+  margin: 0 0 6px;
+}
+
+.intro {
+  font-size: 1.1rem;
+  margin: 0 0 4px;
+}
+
+.hint,
+.note,
+.source {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.view {
+  margin: 32px 0 48px;
+}
+
+.subtitle {
+  max-width: 75ch;
+  margin: 0 0 6px;
+}
+
+.chart {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.map {
+  flex: 1;
+  min-width: 0;
+  max-height: calc(100vh - 180px);
+}
+
+.counties path {
+  stroke: #fff;
+  stroke-width: 0.5;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+}
+
+.state-borders {
+  fill: none;
+  stroke: #555;
+  stroke-width: 0.75;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.hover-outline,
+.selected-halo,
+.selected-outline {
+  fill: none;
+  stroke: #111;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.hover-outline {
+  stroke-width: 1;
+}
+
+.selected-halo {
+  stroke: #fff;
+  stroke-width: 5;
+}
+
+.selected-outline {
+  stroke-width: 2;
+}
+
+.legend {
+  width: 260px;
+  font-size: 0.85rem;
+}
+
+.legend-title {
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.legend-grid {
+  display: grid;
+  grid-template-columns: auto 54px 54px;
+  gap: 2px;
+  align-items: center;
+}
+
+.column-title {
+  grid-column: span 2;
+  font-size: 0.75rem;
+  text-align: center;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.column-label {
+  font-size: 0.75rem;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.row-label {
+  padding-right: 6px;
+  text-align: right;
+}
+
+.swatch {
+  display: inline-block;
+  height: 32px;
+}
+
+.no-data {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+
+.no-data .swatch {
+  width: 44px;
+  height: 20px;
+}
+
+.legend button {
+  margin-top: 16px;
+  font: inherit;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+footer {
+  border-top: 1px solid #ddd;
+  padding-top: 16px;
+  padding-bottom: 32px;
+  font-size: 0.85rem;
+}
+
+footer h2 {
+  font-size: 1rem;
+}
+
+#tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: #fff;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  max-width: 320px;
+}
+
+#tooltip table {
+  border-collapse: collapse;
+  margin-top: 4px;
+}
+
+#tooltip td {
+  padding: 1px 0;
+}
+
+#tooltip td:last-child {
+  padding-left: 12px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 800px) {
+  .chart {
+    flex-direction: column;
+  }
+}
