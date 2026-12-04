@@ -78,6 +78,42 @@
         estimates and BLS CPI-U via FRED. Links below.
       </p>
     </section>
+
+    <section id="risk-matrix" class="view">
+      <h2>Across all counties, do people move to higher risk levels or lower ones?</h2>
+      <p class="subtitle">
+        Households that moved between counties in one year pair, by the risk level of the county they left (rows)
+        and the county they moved to (columns). Risk level 1 means storm damage per person fell most from 1996-2005
+        to 2016-2025 and 5 means it grew most (fifths of counties). Damage fell in most counties, so a higher level
+        often means it fell less, not that it grew. Cells right of the diagonal are moves to a higher level.
+      </p>
+      <p class="hint">
+        Hover a cell for its numbers. Click a cell to show the counties of its two levels on the first map (the rest
+        fade); click it again or press Esc to clear.
+      </p>
+      <div class="controls">
+        <fieldset>
+          <legend>Color by</legend>
+          <label><input type="radio" name="measure" value="share" checked> Share of the row</label>
+          <label><input type="radio" name="measure" value="households"> Households</label>
+        </fieldset>
+        <label class="year-control">
+          Year pair <input type="range" id="matrix-year-slider" min="0" step="1">
+          <span id="matrix-year-label"></span>
+        </label>
+      </div>
+      <div class="chart"></div>
+      <p class="note">
+        Counts include every county-to-county move of 20 or more households the IRS publishes, not only the top 25
+        on the flow map. Alaska has no risk level, so moves to or from Alaska are left out. The year pair notes
+        under the flow map apply here too, and the IRS county totals themselves are lower in 2014-15 and higher in
+        2016-17, so compare shares rather than totals across years.
+      </p>
+      <p class="source">
+        Sources: IRS SOI county-to-county migration; risk levels from NOAA Storm Events, U.S. Census population
+        estimates and BLS CPI-U via FRED. Links below.
+      </p>
+    </section>
   </main>
 
   <footer>

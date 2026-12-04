@@ -17,4 +17,7 @@ export const risk_colors = {
   5: "#49006a",
 };
 
+// risk matrix cells, light to dark by share or households (Greens steps, light end still shows on white)
+export const matrix_ramp = ["#74c476", "#41ab5d", "#238b45", "#006d2c", "#00441b"];
+
 export const no_data_color = "#8c8c8c";

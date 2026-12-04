@@ -184,7 +184,8 @@ h2 {
   gap: 8px;
 }
 
-#year-label {
+#year-label,
+#matrix-year-label {
   min-width: 4.5em;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -280,6 +281,117 @@ h2 {
 .risk-swatch.no-level {
   height: 0;
   border-top: 3px dashed;
+}
+
+.level-outline path {
+  fill: none;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.counties path.dimmed {
+  fill-opacity: 0.25;
+}
+
+.level-outline .halo {
+  stroke: #fff;
+  stroke-width: 2.5;
+}
+
+.level-outline .line {
+  stroke: #111;
+  stroke-width: 1.5;
+}
+
+.level-outline.to .line {
+  stroke-dasharray: 4 3;
+}
+
+.level-key {
+  margin-top: 16px;
+}
+
+.level-key p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+}
+
+.line-sample {
+  flex: none;
+  width: 28px;
+  border-top: 2px solid #111;
+}
+
+.line-sample.to {
+  border-top-style: dashed;
+}
+
+.matrix {
+  flex: 0 1 540px;
+  min-width: 0;
+}
+
+.matrix text {
+  font-size: 13px;
+  fill: #222;
+}
+
+.matrix .axis-title {
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.matrix .level-number {
+  font-size: 15px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.matrix .level-words {
+  font-size: 12px;
+  fill: #555;
+  text-anchor: middle;
+}
+
+.cells g {
+  cursor: pointer;
+}
+
+.cells text {
+  font-size: 14px;
+  text-anchor: middle;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.cells text.on-dark {
+  fill: #fff;
+}
+
+.selected-cell rect {
+  fill: none;
+  pointer-events: none;
+}
+
+.selected-cell .halo {
+  stroke: #fff;
+  stroke-width: 7;
+}
+
+.selected-cell .line {
+  stroke: #111;
+  stroke-width: 3;
+}
+
+.color-bar {
+  margin-bottom: 12px;
+}
+
+.color-bar text {
+  font-size: 0.8rem;
 }
 
 footer {

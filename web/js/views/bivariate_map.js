@@ -1,5 +1,6 @@
 import { bivariate_colors, no_data_color } from "../palettes.js";
 import { show_tooltip, hide_tooltip } from "../tooltip.js";
+import { risk_level_labels } from "../legend.js";
 
 const width = 975;
 const height = 610;
@@ -30,6 +31,12 @@ export function create_bivariate_map(container, data, bus) {
     .datum(state_borders)
     .attr("class", "state-borders")
     .attr("d", path);
+  const level_outlines = ["from", "to"].map(kind => {
+    const g = layer.append("g").attr("class", `level-outline ${kind}`);
+    g.append("path").attr("class", "halo");
+    g.append("path").attr("class", "line");
+    return g;
+  });
   const hover_outline = layer.append("path").attr("class", "hover-outline");
   const selected_halo = layer.append("path").attr("class", "selected-halo");
   const selected_outline = layer.append("path").attr("class", "selected-outline");
@@ -51,9 +58,22 @@ export function create_bivariate_map(container, data, bus) {
   svg.call(zoom);
 
   const legend = draw_legend(container, meta.damage_third_upper);
+  const level_key = legend.append("div").attr("class", "level-key");
+  const level_labels = risk_level_labels(meta.risk_level_upper);
   legend.append("button")
     .text("Reset zoom")
     .on("click", () => svg.transition().call(zoom.transform, d3.zoomIdentity));
+
+  // outer border of all counties at one risk level, kept once drawn
+  const level_borders = new Map();
+  function level_border(level) {
+    if (!level_borders.has(level)) {
+      const inside = d => summary[d.id].risk_level === level;
+      const border = topojson.mesh(topology, topology.objects.counties, (a, b) => inside(a) !== inside(b) || (a === b && inside(a)));
+      level_borders.set(level, path(border));
+    }
+    return level_borders.get(level);
+  }
 
   return {
     update(state) {
@@ -61,8 +81,32 @@ export function create_bivariate_map(container, data, bus) {
       const outline = selected ? path(selected) : null;
       selected_halo.attr("d", outline);
       selected_outline.attr("d", outline);
+
+      const [from, to] = state.selected_levels ?? [];
+      // counties outside the two levels fade so the level counties keep their colors and stand out
+      county_paths.classed("dimmed", d => from && summary[d.id].risk_level !== from && summary[d.id].risk_level !== to);
+      level_outlines[0].selectAll("path").attr("d", from ? level_border(from) : null);
+      level_outlines[1].selectAll("path").attr("d", from && to !== from ? level_border(to) : null);
+      draw_level_key(level_key, level_labels, from, to);
     },
   };
+}
+
+function draw_level_key(key, labels, from, to) {
+  key.selectAll("*").remove();
+  if (!from) return;
+  key.append("p").attr("class", "legend-title").text("Shown from the matrix, other counties faded (Esc clears)");
+  const add_row = (kind, text) => {
+    const row = key.append("p");
+    row.append("span").attr("class", `line-sample ${kind}`);
+    row.append("span").text(text);
+  };
+  if (from === to) {
+    add_row("from", `Risk level ${from}: ${labels[from]}`);
+  } else {
+    add_row("from", `Moved from risk level ${from}: ${labels[from]}`);
+    add_row("to", `Moved to risk level ${to}: ${labels[to]}`);
+  }
 }
 
 function show_value(value, format) {
@@ -76,6 +120,7 @@ function tooltip_html(county) {
       <tr><td>Damage per person a year, 1996-2005</td><td>${show_value(county.damage_pc_early, format_money)}</td></tr>
       <tr><td>Damage per person a year, 2016-2025</td><td>${show_value(county.damage_pc_late, format_money)}</td></tr>
       <tr><td>Change (2025 dollars)</td><td>${show_value(county.damage_change, format_change)}</td></tr>
+      <tr><td>Risk level (5 = damage grew most)</td><td>${county.risk_level ?? "no data"}</td></tr>
       <tr><td>Net migration per 1,000 residents a year (2011-12 to 2023-24 average)</td><td>${show_value(county.net_rate_per_1k_mean, format_rate)}</td></tr>
     </table>`;
 }

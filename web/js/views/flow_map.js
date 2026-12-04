@@ -1,5 +1,6 @@
 import { risk_colors, no_data_color } from "../palettes.js";
 import { show_tooltip, hide_tooltip } from "../tooltip.js";
+import { draw_risk_legend } from "../legend.js";
 
 const width = 975;
 const height = 610;
@@ -61,7 +62,8 @@ export function create_flow_map(section, data, bus) {
   const caption = side.append("div").attr("class", "caption");
   side.append("p").attr("class", "legend-title").text("Line width: households (tax returns)");
   const width_legend = side.append("svg").attr("class", "width-legend").attr("width", 240).attr("height", 76);
-  draw_risk_legend(side, meta.risk_level_upper);
+  draw_risk_legend(side, meta.risk_level_upper,
+    "Color: the other county's risk level (change in damage per person a year, 2025 dollars)", true);
   side.append("button")
     .text("Reset zoom")
     .on("click", () => svg.transition().call(zoom.transform, d3.zoomIdentity));
@@ -205,26 +207,4 @@ function draw_width_legend(svg, scale, links) {
       .attr("y", y + 4)
       .text(format_count(value));
   });
-}
-
-function draw_risk_legend(side, risk_upper) {
-  side.append("p")
-    .attr("class", "legend-title")
-    .text("Color: the other county's risk level (change in damage per person a year, 2025 dollars)");
-  const labels = [
-    `${format_change(risk_upper[0])} or less`,
-    `${format_change(risk_upper[0])} to ${format_change(risk_upper[1])}`,
-    `${format_change(risk_upper[1])} to ${format_change(risk_upper[2])}`,
-    `${format_change(risk_upper[2])} to ${format_change(risk_upper[3])}`,
-    `above ${format_change(risk_upper[3])}`,
-  ];
-  const rows = side.append("div").attr("class", "risk-legend");
-  labels.forEach((label, i) => {
-    const row = rows.append("div").attr("class", "risk-row");
-    row.append("span").attr("class", "risk-swatch").style("background", risk_colors[i + 1]);
-    row.append("span").text(`${i + 1}: ${label}`);
-  });
-  const none = rows.append("div").attr("class", "risk-row");
-  none.append("span").attr("class", "risk-swatch no-level").style("border-color", no_data_color);
-  none.append("span").text("No level (Alaska)");
 }
