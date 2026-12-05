@@ -191,6 +191,12 @@ h2 {
   font-variant-numeric: tabular-nums;
 }
 
+.year-note {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: #555;
+}
+
 .examples button {
   font: inherit;
   font-size: 0.85rem;

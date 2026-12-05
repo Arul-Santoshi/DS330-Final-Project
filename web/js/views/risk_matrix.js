@@ -182,6 +182,7 @@ export function create_risk_matrix(section, data, bus) {
       last_state = state;
       section.select("#matrix-year-slider").property("value", meta.year_pairs.indexOf(state.year_pair));
       section.select("#matrix-year-label").text(state.year_pair);
+      section.select("#matrix-year-note").text(meta.year_pair_notes[state.year_pair] ?? "");
       draw(state);
     },
   };

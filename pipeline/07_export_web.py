@@ -29,6 +29,15 @@ SOURCES = [
     {"name": "NWS zone-county correlation files", "url": "https://www.weather.gov/gis/ZoneCounty"},
     {"name": "us-atlas 3.0.1 county boundaries", "url": "https://github.com/topojson/us-atlas"},
 ]
+# from the IRS migration users guides for each year pair (and the totals in the raw files for 2014-15 and 2016-17)
+YEAR_PAIR_NOTES = {
+    "2014-15": "Counts are unusually low; the IRS warns that processing changes may affect comparisons",
+    "2016-17": "Counts are unusually high; the IRS warns that processing changes may affect comparisons",
+    "2019-20": "COVID-19 processing delays, and a new IRS method for counting people",
+    "2020-21": "COVID-19 processing delays",
+    "2021-22": "COVID-19 processing delays",
+    "2022-23": "From this year on the IRS matches about 5% more returns",
+}
 
 
 def write_text(text, path):
@@ -82,6 +91,7 @@ def main():
     damage_third = risk.bivariate_class.str[0]
     write_json({
         "year_pairs": year_pairs,
+        "year_pair_notes": YEAR_PAIR_NOTES,
         "hazard_groups": list(HAZARD_TYPES) + ["other"],
         "risk_level_upper": risk.groupby("risk_level").damage_change.max().round(2).tolist(),
         "damage_third_upper": risk.groupby(damage_third).damage_change.max().round(2).tolist(),
@@ -96,6 +106,7 @@ def main():
     sizes = {p.name: p.stat().st_size for p in WEB_DATA.glob("*.json")}
     flow_sizes = [p.stat().st_size for p in (WEB_DATA / "flows").glob("*.json")]
     assert len(flow_sizes) == len(counties) and set(summary.index) == set(counties.fips)
+    assert set(YEAR_PAIR_NOTES) <= set(year_pairs)
     for name, size in sorted(sizes.items()):
         log("07_export_web", "written", file=name, kb=round(size / 1024))
     log("07_export_web", "written", file="flows/<fips>.json", files=len(flow_sizes), counties_with_flows=with_flows,

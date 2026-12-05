@@ -89,6 +89,8 @@ def main():
     damage["state_abbr"] = damage.fips.map(counties.set_index("fips").state_abbr)
     by_hazard = damage.groupby(["state_abbr", "year", "hazard"], as_index=False)[["events", "damage_2025"]].sum()
     by_hazard["damage_2025"] = by_hazard.damage_2025.round(2)
+    # whole numbers except where a zone crosses a state line
+    by_hazard["events"] = by_hazard.events.round().astype(int)
 
     shares = matrix.groupby(["year_pair", "origin_level"]).share_of_origin.sum()
     assert risk.fips.is_unique and len(risk) == len(counties)

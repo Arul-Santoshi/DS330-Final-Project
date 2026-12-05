@@ -152,6 +152,7 @@ export function create_flow_map(section, data, bus) {
     update(state) {
       section.select("#year-slider").property("value", meta.year_pairs.indexOf(state.year_pair));
       section.select("#year-label").text(state.year_pair);
+      section.select("#year-note").text(meta.year_pair_notes[state.year_pair] ?? "");
       section.selectAll("input[name=direction]").property("checked", function () {
         return this.value === state.direction;
       });

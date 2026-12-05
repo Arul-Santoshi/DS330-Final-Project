@@ -75,16 +75,18 @@ def split_weights(pairs, population):
 
 def county_damage(rows, cpi):
     rows = rows.merge(cpi[["year", "factor_to_2025"]], on="year", validate="many_to_one")
-    rows["blank"] = rows.damage_property.isna() & rows.damage_crops.isna()
+    # events are split like damage, so a zone event adds up to one event across its counties
+    rows["blank"] = (rows.damage_property.isna() & rows.damage_crops.isna()) * rows.weight
     rows["damage_property"] = rows.damage_property * rows.weight
     rows["damage_crops"] = rows.damage_crops * rows.weight
     rows["damage_nominal"] = rows.damage_property.fillna(0) + rows.damage_crops.fillna(0)
     rows["damage_2025"] = rows.damage_nominal * rows.factor_to_2025
     damage = rows.groupby(["fips", "year", "hazard"], as_index=False).agg(
-        events=("event_id", "size"), damage_property=("damage_property", "sum"),
+        events=("weight", "sum"), damage_property=("damage_property", "sum"),
         damage_crops=("damage_crops", "sum"), damage_nominal=("damage_nominal", "sum"),
         damage_2025=("damage_2025", "sum"), blank_damage_events=("blank", "sum"))
     damage[MONEY] = damage[MONEY].round(2)
+    damage[["events", "blank_damage_events"]] = damage[["events", "blank_damage_events"]].round(4)
     return damage
 
 
@@ -143,14 +145,16 @@ def main():
     damage = county_damage(rows, cpi).sort_values(["fips", "year", "hazard"])
     kept = county.damage[~county.unknown].sum() + zone.damage[~zone.unmatched].sum()
     weights = zone_rows.groupby("event_id").weight.sum()
+    kept_events = (~county.unknown).sum() + zone_rows.event_id.nunique()
 
     assert events.event_id.is_unique and ((weights - 1).abs() < 1e-9).all()
     assert not damage.duplicated(["fips", "year", "hazard"]).any() and set(damage.fips) <= ids
     assert set(damage.hazard) <= set(HAZARD_TYPES) | {"other"} and damage.year.between(1996, 2025).all()
     assert (damage[MONEY] >= 0).all().all() and abs(damage.damage_nominal.sum() - kept) < 1e-6 * kept
+    assert abs(damage.events.sum() - kept_events) < 1
 
     write_csv(damage, INTERIM / "county_year_damage.csv")
-    log("04_storms", "written", rows=len(damage), counties=damage.fips.nunique(),
+    log("04_storms", "written", rows=len(damage), counties=damage.fips.nunique(), events=round(damage.events.sum()),
         damage_nominal_bn=round(damage.damage_nominal.sum() / 1e9, 2),
         damage_2025_bn=round(damage.damage_2025.sum() / 1e9, 2))
 

@@ -50,3 +50,14 @@ def test_split_weights_by_population_share():
     population = pd.DataFrame({"fips": ["01001", "01003"], "year": 1997, "population": [100, 300]})
     weights = storms.split_weights(pairs, population).weight
     assert list(weights) == [0.25, 0.75, 1.0, 0.0, 0.5, 0.5]
+
+
+def test_county_damage_counts_a_split_event_once():
+    rows = pd.DataFrame({"event_id": ["1", "1", "2"], "fips": ["01001", "01003", "01001"], "year": 2025,
+                         "hazard": "flood", "weight": [0.25, 0.75, 1.0],
+                         "damage_property": [1000.0, 1000.0, None], "damage_crops": [None, None, None]})
+    cpi = pd.DataFrame({"year": [2025], "factor_to_2025": [1.0]})
+    damage = storms.county_damage(rows, cpi).set_index("fips")
+    assert damage.events.to_dict() == {"01001": 1.25, "01003": 0.75}
+    assert damage.blank_damage_events.to_dict() == {"01001": 1.0, "01003": 0.0}
+    assert damage.damage_nominal.to_dict() == {"01001": 250.0, "01003": 750.0}

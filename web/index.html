@@ -57,6 +57,7 @@
         <label class="year-control">
           Year pair <input type="range" id="year-slider" min="0" step="1"> <span id="year-label"></span>
         </label>
+        <span class="year-note" id="year-note"></span>
         <div class="examples">
           Disasters:
           <button data-fips="48201" data-year="2017-18">Harvey, Harris TX</button>
@@ -68,8 +69,10 @@
       <div class="chart"></div>
       <p class="note">
         A year pair compares addresses on returns filed in two calendar years, so 2018-19 covers moves from about
-        spring 2018 to spring 2019. Pandemic filing delays affect 2019-20 and 2020-21, and from 2022-23 on the IRS
-        matches about 5% more returns, so counts jump that year. The IRS does not publish moves under 20
+        spring 2018 to spring 2019. Counts are unusually low in 2014-15 and high in 2016-17; the IRS guides for
+        those years warn that processing changes may affect comparisons across years. COVID-19 processing delays
+        affect 2019-20 through 2021-22, and from 2022-23 on the IRS matches about 5% more returns, so counts jump
+        that year. The IRS does not publish moves under 20
         households, and Connecticut has no moves from 2021-22 on because the IRS switched it to planning regions.
         Alaska and Hawaii are drawn as insets, so lines to them end in the lower left.
       </p>
@@ -101,13 +104,13 @@
           Year pair <input type="range" id="matrix-year-slider" min="0" step="1">
           <span id="matrix-year-label"></span>
         </label>
+        <span class="year-note" id="matrix-year-note"></span>
       </div>
       <div class="chart"></div>
       <p class="note">
         Counts include every county-to-county move of 20 or more households the IRS publishes, not only the top 25
         on the flow map. Alaska has no risk level, so moves to or from Alaska are left out. The year pair notes
-        under the flow map apply here too, and the IRS county totals themselves are lower in 2014-15 and higher in
-        2016-17, so compare shares rather than totals across years.
+        under the flow map apply here too, so compare shares rather than totals across years.
       </p>
       <p class="source">
         Sources: IRS SOI county-to-county migration; risk levels from NOAA Storm Events, U.S. Census population
