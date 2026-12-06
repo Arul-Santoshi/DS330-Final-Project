@@ -1,7 +1,7 @@
 # Tableau
 
-Published workbook (Tableau Public):
-https://public.tableau.com/app/profile/mason.spikula/viz/AvgYearlyStormDamage/Sheet1
+Dashboard (Tableau Public):
+https://public.tableau.com/app/profile/mason.spikula/viz/AvgYearlyStormDamage/Stormdamagedashboard
 
 Only one person should edit the workbook at a time. Ask Mason before changing it.
 
@@ -20,6 +20,10 @@ Only one person should edit the workbook at a time. Ask Mason before changing it
 - Tooltip: hazard, year, damage (in millions of 2025 dollars) and number of events.
 - Caption notes that damage was often left blank before 2007 and that some offices stopped entering damage in recent years.
 
+### Storm damage dashboard (issue #4)
+- The decade maps on top and the hazard heatmap below, fixed at 1200 x 1100.
+- Dashboard action: clicking a county on the maps filters the heatmap to that county's state (`State Abbr` in `counties.csv` mapped to `State Abbr` in `hazard_by_year.csv`). Clicking it again clears the filter.
+- Source line: NOAA Storm Events, IRS SOI migration data, U.S. Census population estimates, BLS CPI-U (FRED), plus the notes on missing damage and on zone damage being split across counties by population.
+
 ### Still to do
 - Migration before and after the four disasters (issue #3, optional)
-- Dashboard with a filter action (issue #4)
