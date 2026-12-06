@@ -3,8 +3,6 @@
 Dashboard (Tableau Public):
 https://public.tableau.com/app/profile/mason.spikula/viz/AvgYearlyStormDamage/Stormdamagedashboard
 
-Only one person should edit the workbook at a time. Ask Mason before changing it.
-
 ## Charts
 
 ### Damage per person by decade (issue #1)
