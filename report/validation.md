@@ -18,6 +18,7 @@ Every key is unique and filled, and every FIPS is one of the 3,142 counties.
 | processed/risk_matrix.csv | 325 | 0 | 0 | 0 |
 | processed/tableau/damage_by_decade.csv | 9,426 | 0 | 0 | 0 |
 | processed/tableau/hazard_by_year.csv | 7,640 | 0 | 0 | 0 |
+| processed/tableau/disaster_migration.csv | 104 | 0 | 0 | 0 |
 
 ## Population and CPI
 
