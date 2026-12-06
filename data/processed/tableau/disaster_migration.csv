@@ -1,0 +1,105 @@
+panel,fips,disaster,disaster_year_pair,line,series,year_pair,net_people,population,net_rate_per_1k,is_disaster_year,irs_note
+"Harris, TX (Hurricane Harvey)",48201,Hurricane Harvey,2017-18,County,Harris County,2011-12,9147,4179279,2.19,False,
+"Harris, TX (Hurricane Harvey)",48201,Hurricane Harvey,2017-18,County,Harris County,2012-13,15434,4262549,3.62,False,
+"Harris, TX (Hurricane Harvey)",48201,Hurricane Harvey,2017-18,County,Harris County,2013-14,2467,4352419,0.57,False,
+"Harris, TX (Hurricane Harvey)",48201,Hurricane Harvey,2017-18,County,Harris County,2014-15,8886,4454951,1.99,False,Counts are unusually low; the IRS warns that processing changes may affect comparisons
+"Harris, TX (Hurricane Harvey)",48201,Hurricane Harvey,2017-18,County,Harris County,2015-16,-12054,4556559,-2.65,False,
+"Harris, TX (Hurricane Harvey)",48201,Hurricane Harvey,2017-18,County,Harris County,2016-17,-57032,4622836,-12.34,False,Counts are unusually high; the IRS warns that processing changes may affect comparisons
+"Harris, TX (Hurricane Harvey)",48201,Hurricane Harvey,2017-18,County,Harris County,2017-18,-30730,4655798,-6.6,True,
+"Harris, TX (Hurricane Harvey)",48201,Hurricane Harvey,2017-18,County,Harris County,2018-19,-22806,4676913,-4.88,False,
+"Harris, TX (Hurricane Harvey)",48201,Hurricane Harvey,2017-18,County,Harris County,2019-20,-34215,4709243,-7.27,False,"COVID-19 processing delays, and a new IRS method for counting people"
+"Harris, TX (Hurricane Harvey)",48201,Hurricane Harvey,2017-18,County,Harris County,2020-21,-32038,4734060,-6.77,False,COVID-19 processing delays
+"Harris, TX (Hurricane Harvey)",48201,Hurricane Harvey,2017-18,County,Harris County,2021-22,-16526,4736539,-3.49,False,COVID-19 processing delays
+"Harris, TX (Hurricane Harvey)",48201,Hurricane Harvey,2017-18,County,Harris County,2022-23,-20019,4809691,-4.16,False,From this year on the IRS matches about 5% more returns
+"Harris, TX (Hurricane Harvey)",48201,Hurricane Harvey,2017-18,County,Harris County,2023-24,-28891,4896507,-5.9,False,
+"Harris, TX (Hurricane Harvey)",48201,Hurricane Harvey,2017-18,State,TX statewide,2011-12,117861,25645504,4.6,False,
+"Harris, TX (Hurricane Harvey)",48201,Hurricane Harvey,2017-18,State,TX statewide,2012-13,148171,26084120,5.68,False,
+"Harris, TX (Hurricane Harvey)",48201,Hurricane Harvey,2017-18,State,TX statewide,2013-14,229424,26479646,8.66,False,
+"Harris, TX (Hurricane Harvey)",48201,Hurricane Harvey,2017-18,State,TX statewide,2014-15,59351,26963092,2.2,False,Counts are unusually low; the IRS warns that processing changes may affect comparisons
+"Harris, TX (Hurricane Harvey)",48201,Hurricane Harvey,2017-18,State,TX statewide,2015-16,55188,27468531,2.01,False,
+"Harris, TX (Hurricane Harvey)",48201,Hurricane Harvey,2017-18,State,TX statewide,2016-17,98177,27914064,3.52,False,Counts are unusually high; the IRS warns that processing changes may affect comparisons
+"Harris, TX (Hurricane Harvey)",48201,Hurricane Harvey,2017-18,State,TX statewide,2017-18,77561,28291024,2.74,True,
+"Harris, TX (Hurricane Harvey)",48201,Hurricane Harvey,2017-18,State,TX statewide,2018-19,111139,28622182,3.88,False,
+"Harris, TX (Hurricane Harvey)",48201,Hurricane Harvey,2017-18,State,TX statewide,2019-20,133926,28985140,4.62,False,"COVID-19 processing delays, and a new IRS method for counting people"
+"Harris, TX (Hurricane Harvey)",48201,Hurricane Harvey,2017-18,State,TX statewide,2020-21,175454,29235640,6.0,False,COVID-19 processing delays
+"Harris, TX (Hurricane Harvey)",48201,Hurricane Harvey,2017-18,State,TX statewide,2021-22,181063,29571297,6.12,False,COVID-19 processing delays
+"Harris, TX (Hurricane Harvey)",48201,Hurricane Harvey,2017-18,State,TX statewide,2022-23,113043,30115285,3.75,False,From this year on the IRS matches about 5% more returns
+"Harris, TX (Hurricane Harvey)",48201,Hurricane Harvey,2017-18,State,TX statewide,2023-24,64852,30717940,2.11,False,
+"Bay, FL (Hurricane Michael)",12005,Hurricane Michael,2018-19,County,Bay County,2011-12,1181,169587,6.96,False,
+"Bay, FL (Hurricane Michael)",12005,Hurricane Michael,2018-19,County,Bay County,2012-13,1866,171818,10.86,False,
+"Bay, FL (Hurricane Michael)",12005,Hurricane Michael,2018-19,County,Bay County,2013-14,1920,174704,10.99,False,
+"Bay, FL (Hurricane Michael)",12005,Hurricane Michael,2018-19,County,Bay County,2014-15,1060,178435,5.94,False,Counts are unusually low; the IRS warns that processing changes may affect comparisons
+"Bay, FL (Hurricane Michael)",12005,Hurricane Michael,2018-19,County,Bay County,2015-16,885,181678,4.87,False,
+"Bay, FL (Hurricane Michael)",12005,Hurricane Michael,2018-19,County,Bay County,2016-17,32,183765,0.17,False,Counts are unusually high; the IRS warns that processing changes may affect comparisons
+"Bay, FL (Hurricane Michael)",12005,Hurricane Michael,2018-19,County,Bay County,2017-18,-3336,184841,-18.05,False,
+"Bay, FL (Hurricane Michael)",12005,Hurricane Michael,2018-19,County,Bay County,2018-19,-6838,186555,-36.65,True,
+"Bay, FL (Hurricane Michael)",12005,Hurricane Michael,2018-19,County,Bay County,2019-20,1648,173895,9.48,False,"COVID-19 processing delays, and a new IRS method for counting people"
+"Bay, FL (Hurricane Michael)",12005,Hurricane Michael,2018-19,County,Bay County,2020-21,4138,174551,23.71,False,COVID-19 processing delays
+"Bay, FL (Hurricane Michael)",12005,Hurricane Michael,2018-19,County,Bay County,2021-22,3843,179552,21.4,False,COVID-19 processing delays
+"Bay, FL (Hurricane Michael)",12005,Hurricane Michael,2018-19,County,Bay County,2022-23,4061,186079,21.82,False,From this year on the IRS matches about 5% more returns
+"Bay, FL (Hurricane Michael)",12005,Hurricane Michael,2018-19,County,Bay County,2023-24,3084,192941,15.98,False,
+"Bay, FL (Hurricane Michael)",12005,Hurricane Michael,2018-19,State,FL statewide,2011-12,43847,19055607,2.3,False,
+"Bay, FL (Hurricane Michael)",12005,Hurricane Michael,2018-19,State,FL statewide,2012-13,70883,19302016,3.67,False,
+"Bay, FL (Hurricane Michael)",12005,Hurricane Michael,2018-19,State,FL statewide,2013-14,116590,19551678,5.96,False,
+"Bay, FL (Hurricane Michael)",12005,Hurricane Michael,2018-19,State,FL statewide,2014-15,114618,19853880,5.77,False,Counts are unusually low; the IRS warns that processing changes may affect comparisons
+"Bay, FL (Hurricane Michael)",12005,Hurricane Michael,2018-19,State,FL statewide,2015-16,191120,20219111,9.45,False,
+"Bay, FL (Hurricane Michael)",12005,Hurricane Michael,2018-19,State,FL statewide,2016-17,190844,20627237,9.25,False,Counts are unusually high; the IRS warns that processing changes may affect comparisons
+"Bay, FL (Hurricane Michael)",12005,Hurricane Michael,2018-19,State,FL statewide,2017-18,114978,20977089,5.48,False,
+"Bay, FL (Hurricane Michael)",12005,Hurricane Michael,2018-19,State,FL statewide,2018-19,124739,21254926,5.87,True,
+"Bay, FL (Hurricane Michael)",12005,Hurricane Michael,2018-19,State,FL statewide,2019-20,166914,21492056,7.77,False,"COVID-19 processing delays, and a new IRS method for counting people"
+"Bay, FL (Hurricane Michael)",12005,Hurricane Michael,2018-19,State,FL statewide,2020-21,257137,21591325,11.91,False,COVID-19 processing delays
+"Bay, FL (Hurricane Michael)",12005,Hurricane Michael,2018-19,State,FL statewide,2021-22,245720,21836698,11.25,False,COVID-19 processing delays
+"Bay, FL (Hurricane Michael)",12005,Hurricane Michael,2018-19,State,FL statewide,2022-23,112010,22413989,5.0,False,From this year on the IRS matches about 5% more returns
+"Bay, FL (Hurricane Michael)",12005,Hurricane Michael,2018-19,State,FL statewide,2023-24,49948,22929248,2.18,False,
+"Butte, CA (Camp Fire)",06007,Camp Fire,2018-19,County,Butte County,2011-12,294,219983,1.34,False,
+"Butte, CA (Camp Fire)",06007,Camp Fire,2018-19,County,Butte County,2012-13,245,220877,1.11,False,
+"Butte, CA (Camp Fire)",06007,Camp Fire,2018-19,County,Butte County,2013-14,90,221649,0.41,False,
+"Butte, CA (Camp Fire)",06007,Camp Fire,2018-19,County,Butte County,2014-15,383,223525,1.71,False,Counts are unusually low; the IRS warns that processing changes may affect comparisons
+"Butte, CA (Camp Fire)",06007,Camp Fire,2018-19,County,Butte County,2015-16,226,224643,1.01,False,
+"Butte, CA (Camp Fire)",06007,Camp Fire,2018-19,County,Butte County,2016-17,1532,226222,6.77,False,Counts are unusually high; the IRS warns that processing changes may affect comparisons
+"Butte, CA (Camp Fire)",06007,Camp Fire,2018-19,County,Butte County,2017-18,-2629,228700,-11.5,False,
+"Butte, CA (Camp Fire)",06007,Camp Fire,2018-19,County,Butte County,2018-19,-8198,230330,-35.59,True,
+"Butte, CA (Camp Fire)",06007,Camp Fire,2018-19,County,Butte County,2019-20,-2720,218726,-12.44,False,"COVID-19 processing delays, and a new IRS method for counting people"
+"Butte, CA (Camp Fire)",06007,Camp Fire,2018-19,County,Butte County,2020-21,-1490,210204,-7.09,False,COVID-19 processing delays
+"Butte, CA (Camp Fire)",06007,Camp Fire,2018-19,County,Butte County,2021-22,-162,206353,-0.79,False,COVID-19 processing delays
+"Butte, CA (Camp Fire)",06007,Camp Fire,2018-19,County,Butte County,2022-23,722,207312,3.48,False,From this year on the IRS matches about 5% more returns
+"Butte, CA (Camp Fire)",06007,Camp Fire,2018-19,County,Butte County,2023-24,321,207286,1.55,False,
+"Butte, CA (Camp Fire)",06007,Camp Fire,2018-19,State,CA statewide,2011-12,-13294,37636311,-0.35,False,
+"Butte, CA (Camp Fire)",06007,Camp Fire,2018-19,State,CA statewide,2012-13,-42631,37944551,-1.12,False,
+"Butte, CA (Camp Fire)",06007,Camp Fire,2018-19,State,CA statewide,2013-14,-55607,38253768,-1.45,False,
+"Butte, CA (Camp Fire)",06007,Camp Fire,2018-19,State,CA statewide,2014-15,-42889,38586706,-1.11,False,Counts are unusually low; the IRS warns that processing changes may affect comparisons
+"Butte, CA (Camp Fire)",06007,Camp Fire,2018-19,State,CA statewide,2015-16,-88718,38904296,-2.28,False,
+"Butte, CA (Camp Fire)",06007,Camp Fire,2018-19,State,CA statewide,2016-17,-178069,39149186,-4.55,False,Counts are unusually high; the IRS warns that processing changes may affect comparisons
+"Butte, CA (Camp Fire)",06007,Camp Fire,2018-19,State,CA statewide,2017-18,-153197,39337785,-3.89,False,
+"Butte, CA (Camp Fire)",06007,Camp Fire,2018-19,State,CA statewide,2018-19,-169596,39437463,-4.3,True,
+"Butte, CA (Camp Fire)",06007,Camp Fire,2018-19,State,CA statewide,2019-20,-263285,39437610,-6.68,False,"COVID-19 processing delays, and a new IRS method for counting people"
+"Butte, CA (Camp Fire)",06007,Camp Fire,2018-19,State,CA statewide,2020-21,-332961,39527808,-8.42,False,COVID-19 processing delays
+"Butte, CA (Camp Fire)",06007,Camp Fire,2018-19,State,CA statewide,2021-22,-307345,39152927,-7.85,False,COVID-19 processing delays
+"Butte, CA (Camp Fire)",06007,Camp Fire,2018-19,State,CA statewide,2022-23,-200709,39125347,-5.13,False,From this year on the IRS matches about 5% more returns
+"Butte, CA (Camp Fire)",06007,Camp Fire,2018-19,State,CA statewide,2023-24,-192103,39181667,-4.9,False,
+"Lee, FL (Hurricane Ian)",12071,Hurricane Ian,2022-23,County,Lee County,2011-12,8871,631198,14.05,False,
+"Lee, FL (Hurricane Ian)",12071,Hurricane Ian,2022-23,County,Lee County,2012-13,11355,644451,17.62,False,
+"Lee, FL (Hurricane Ian)",12071,Hurricane Ian,2022-23,County,Lee County,2013-14,11314,660197,17.14,False,
+"Lee, FL (Hurricane Ian)",12071,Hurricane Ian,2022-23,County,Lee County,2014-15,11649,677710,17.19,False,Counts are unusually low; the IRS warns that processing changes may affect comparisons
+"Lee, FL (Hurricane Ian)",12071,Hurricane Ian,2022-23,County,Lee County,2015-16,15087,700243,21.55,False,
+"Lee, FL (Hurricane Ian)",12071,Hurricane Ian,2022-23,County,Lee County,2016-17,13481,723467,18.63,False,Counts are unusually high; the IRS warns that processing changes may affect comparisons
+"Lee, FL (Hurricane Ian)",12071,Hurricane Ian,2022-23,County,Lee County,2017-18,10367,741188,13.99,False,
+"Lee, FL (Hurricane Ian)",12071,Hurricane Ian,2022-23,County,Lee County,2018-19,12714,755159,16.84,False,
+"Lee, FL (Hurricane Ian)",12071,Hurricane Ian,2022-23,County,Lee County,2019-20,17322,772268,22.43,False,"COVID-19 processing delays, and a new IRS method for counting people"
+"Lee, FL (Hurricane Ian)",12071,Hurricane Ian,2022-23,County,Lee County,2020-21,25370,765575,33.14,False,COVID-19 processing delays
+"Lee, FL (Hurricane Ian)",12071,Hurricane Ian,2022-23,County,Lee County,2021-22,15987,791169,20.21,False,COVID-19 processing delays
+"Lee, FL (Hurricane Ian)",12071,Hurricane Ian,2022-23,County,Lee County,2022-23,4981,828059,6.02,True,From this year on the IRS matches about 5% more returns
+"Lee, FL (Hurricane Ian)",12071,Hurricane Ian,2022-23,County,Lee County,2023-24,7837,846125,9.26,False,
+"Lee, FL (Hurricane Ian)",12071,Hurricane Ian,2022-23,State,FL statewide,2011-12,43847,19055607,2.3,False,
+"Lee, FL (Hurricane Ian)",12071,Hurricane Ian,2022-23,State,FL statewide,2012-13,70883,19302016,3.67,False,
+"Lee, FL (Hurricane Ian)",12071,Hurricane Ian,2022-23,State,FL statewide,2013-14,116590,19551678,5.96,False,
+"Lee, FL (Hurricane Ian)",12071,Hurricane Ian,2022-23,State,FL statewide,2014-15,114618,19853880,5.77,False,Counts are unusually low; the IRS warns that processing changes may affect comparisons
+"Lee, FL (Hurricane Ian)",12071,Hurricane Ian,2022-23,State,FL statewide,2015-16,191120,20219111,9.45,False,
+"Lee, FL (Hurricane Ian)",12071,Hurricane Ian,2022-23,State,FL statewide,2016-17,190844,20627237,9.25,False,Counts are unusually high; the IRS warns that processing changes may affect comparisons
+"Lee, FL (Hurricane Ian)",12071,Hurricane Ian,2022-23,State,FL statewide,2017-18,114978,20977089,5.48,False,
+"Lee, FL (Hurricane Ian)",12071,Hurricane Ian,2022-23,State,FL statewide,2018-19,124739,21254926,5.87,False,
+"Lee, FL (Hurricane Ian)",12071,Hurricane Ian,2022-23,State,FL statewide,2019-20,166914,21492056,7.77,False,"COVID-19 processing delays, and a new IRS method for counting people"
+"Lee, FL (Hurricane Ian)",12071,Hurricane Ian,2022-23,State,FL statewide,2020-21,257137,21591325,11.91,False,COVID-19 processing delays
+"Lee, FL (Hurricane Ian)",12071,Hurricane Ian,2022-23,State,FL statewide,2021-22,245720,21836698,11.25,False,COVID-19 processing delays
+"Lee, FL (Hurricane Ian)",12071,Hurricane Ian,2022-23,State,FL statewide,2022-23,112010,22413989,5.0,True,From this year on the IRS matches about 5% more returns
+"Lee, FL (Hurricane Ian)",12071,Hurricane Ian,2022-23,State,FL statewide,2023-24,49948,22929248,2.18,False,

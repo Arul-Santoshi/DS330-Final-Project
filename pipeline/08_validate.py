@@ -35,6 +35,7 @@ TABLES = {
     "processed/risk_matrix.csv": ["year_pair", "origin_level", "dest_level"],
     "processed/tableau/damage_by_decade.csv": ["fips", "decade"],
     "processed/tableau/hazard_by_year.csv": ["state_abbr", "year", "hazard"],
+    "processed/tableau/disaster_migration.csv": ["fips", "line", "year_pair"],
 }
 LOW_REPORTING = 0.03
 BIG_RECORD = 1e9
