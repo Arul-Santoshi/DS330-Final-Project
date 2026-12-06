@@ -23,5 +23,9 @@ https://public.tableau.com/app/profile/mason.spikula/viz/AvgYearlyStormDamage/St
 - Dashboard action: clicking a county on the maps filters the heatmap to that county's state (`State Abbr` in `counties.csv` mapped to `State Abbr` in `hazard_by_year.csv`). Clicking it again clears the filter.
 - Source line: NOAA Storm Events, IRS SOI migration data, U.S. Census population estimates, BLS CPI-U (FRED), plus the notes on missing damage and on zone damage being split across counties by population.
 
-### Still to do
-- Migration before and after the four disasters (issue #3, optional)
+### Migration after disasters (issue #3)
+- Four small line charts, one per disaster county, each with its state: Bay, FL (Hurricane Michael, 2018-19), Butte, CA (Camp Fire, 2018-19), Harris, TX (Hurricane Harvey, 2017-18) and Lee, FL (Hurricane Ian, 2022-23).
+- Data: `data/processed/tableau/disaster_migration.csv`, made by `pipeline/09_disaster_migration.py`. State rate = sum of `net_people` over the state's counties / their population in the pair's first year x 1,000.
+- The disaster's year pair is labeled on the county line. Year pairs with IRS caveats have a `*` on the axis, and the caption lists what each one means (same notes as `year_pair_notes` in `web/data/meta.json`).
+- Tooltip: county or state, year pair, rate, and the IRS note if there is one.
+- Texas is missing 4-5 small counties in the IRS files from 2018-19 on, so the Texas state line leaves them out for those years.
