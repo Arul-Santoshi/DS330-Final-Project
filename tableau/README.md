@@ -13,7 +13,13 @@ Only one person should edit the workbook at a time. Ask Mason before changing it
 - Color: one shared legend with 6 bins (under $5, $5-20, $20-50, $50-150, $150-500, $500+). The breaks are close to the sixths of all values pooled across the three decades. Missing values are gray `#8c8c8c` (Alaska, 1996-2005).
 - Tooltip: county, state, decade and damage per person.
 
+### Damage by hazard and year (issue #2)
+- Heatmap with the 7 hazard types as rows, sorted by total damage (hurricane, flood, severe storm, wildfire, heat, winter, other), and the years 1996-2025 as columns.
+- Data: `data/processed/tableau/hazard_by_year.csv`, summed over states (total $885B in 2025 dollars).
+- Color: binned (under $10M, $10-100M, $100M-1B, $1-5B, $5-20B, $20B+) on a light-to-dark orange scale, so the 2005 hurricane year ($157B) doesn't wash out the rest. The bins use `SUM`, so they still work if a state filter is added.
+- Tooltip: hazard, year, damage (in millions of 2025 dollars) and number of events.
+- Caption notes that damage was often left blank before 2007 and that some offices stopped entering damage in recent years.
+
 ### Still to do
-- Heatmap of damage by hazard and year (issue #2)
 - Migration before and after the four disasters (issue #3, optional)
 - Dashboard with a filter action (issue #4)
