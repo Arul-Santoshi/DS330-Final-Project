@@ -19,9 +19,9 @@ https://public.tableau.com/app/profile/mason.spikula/viz/AvgYearlyStormDamage/St
 - Caption notes that damage was often left blank before 2007 and that some offices stopped entering damage in recent years.
 
 ### Storm damage dashboard (issue #4)
-- The decade maps on top and the hazard heatmap below, fixed at 1200 x 1100.
+- From top to bottom: the decade maps, the hazard heatmap, and the disaster migration charts. Fixed at 1200 x 1480.
 - Dashboard action: clicking a county on the maps filters the heatmap to that county's state (`State Abbr` in `counties.csv` mapped to `State Abbr` in `hazard_by_year.csv`). Clicking it again clears the filter.
-- Source line: NOAA Storm Events, IRS SOI migration data, U.S. Census population estimates, BLS CPI-U (FRED), plus the notes on missing damage and on zone damage being split across counties by population.
+- Source line under the dashboard title: NOAA Storm Events, IRS SOI migration data, U.S. Census population estimates, BLS CPI-U (FRED), plus the notes on missing damage and on zone damage being split across counties by population. The migration chart's caption with the IRS notes is shown on the dashboard too.
 
 ### Migration after disasters (issue #3)
 - Four small line charts, one per disaster county, each with its state: Bay, FL (Hurricane Michael, 2018-19), Butte, CA (Camp Fire, 2018-19), Harris, TX (Hurricane Harvey, 2017-18) and Lee, FL (Hurricane Ian, 2022-23).
